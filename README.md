@@ -1,12 +1,11 @@
-# Nify Terminal — Android APK project
+# Nify Terminal — Android project
 
-Android WebView wrapper for the demo terminal HTML. GitHub Actions builds a debug APK automatically.
+Android WebView application with a local terminal-style interface.
 
 ## Build on GitHub
-1. Create an empty GitHub repository.
-2. Upload the **contents** of this folder to the repository root (including `.github/workflows/android.yml`).
-3. Open the **Actions** tab and run **Build Android APK**, or push to `main`/`master`.
-4. Open the completed workflow run and download artifact `nify-terminal-debug-apk`.
+1. Create a GitHub repository and upload the contents of this folder to its root.
+2. Open **Actions** and wait for **Build Android APK** to finish.
+3. Download artifact `nify-terminal-debug-apk` from the completed workflow run.
 
 ## Local build
 Requires JDK 17 and Gradle 8.9:
@@ -17,8 +16,12 @@ gradle assembleDebug
 
 APK output: `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Demo behavior and limitations
-- The terminal is a local demo; it does not charge real money.
-- The QR payload is demonstration data only. Scanning it with another phone does not securely notify this terminal or verify a payment. Cross-device return/confirmation requires a backend or a local network service; this project does not claim otherwise.
-- Receipt content/printing is not yet connected to the MXW-W5 printer. Bluetooth protocol integration must be implemented and tested separately.
-- The QR generator currently loads qrcodejs from a CDN, so QR rendering requires internet access. Other terminal screens are bundled locally.
+## Included
+- Android camera permission prompt on first launch.
+- Smile-expression detection using the camera; model downloads require internet access.
+- Continuous line-to-smile / line-to-frown animation.
+- QR payment method shortcut without displaying a QR code.
+- Local operation history and receipt-style details in Settings.
+
+## Important limitations
+This project is a local interface prototype. It does not connect to a bank, authorize transactions, or charge money. The selected result is a local simulation, and the history entry is not a bank receipt or proof of payment. Printer support for the MXW W5 / Fun Print is not implemented; it requires a separately tested Android Bluetooth integration.

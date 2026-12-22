@@ -64,6 +64,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#061A36;font-family:
 .qrwrap canvas{max-width:100%;max-height:100%}
 .qrph{font-size:10px;color:#888;text-align:center;line-height:1.4}
 .qrlbl{font-size:15px;color:rgba(255,255,255,.8);font-weight:300;text-align:center;line-height:1.35}
+.qr-symbol{width:112px;height:112px;display:flex;align-items:center;justify-content:center;color:#83dfff}.qr-symbol svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:4;stroke-linejoin:round}
 /* camera overlay */
 #camOverlay{position:absolute;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.93)}
 #camOverlay.active{display:flex}
@@ -88,9 +89,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#061A36;font-family:
 .proc-lbl{font-size:12px;color:rgba(255,255,255,.65);margin-bottom:3px;text-shadow:0 1px 8px rgba(0,0,0,.9);letter-spacing:.5px}
 .proc-num{font-size:28px;font-weight:700;color:#fff;line-height:1;text-shadow:0 1px 20px rgba(0,0,0,.95);letter-spacing:-1px}
 
-/* DEMO DIALOGS */
-#resultChoice,#qrDemo{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,8,22,.58);backdrop-filter:blur(7px)}
-#resultChoice.open,#qrDemo.open{display:flex}
+/* PAYMENT DIALOGS */
+#resultChoice{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,8,22,.58);backdrop-filter:blur(7px)}
+#resultChoice.open{display:flex}
 .result-box{width:min(100%,360px);padding:26px 22px 22px;border:1px solid rgba(131,223,255,.24);border-radius:24px;background:linear-gradient(145deg,#0b3154,#061a36);box-shadow:0 20px 70px rgba(0,0,0,.45);text-align:center}
 .result-title{font-size:20px;font-weight:650;color:#fff;margin-bottom:8px}
 .result-sub{font-size:14px;color:rgba(255,255,255,.65);margin-bottom:22px}
@@ -100,24 +101,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#061A36;font-family:
 .result-btn:active{transform:scale(.97)}
 .result-btn.ok{background:linear-gradient(135deg,#10b981,#059669)}
 .result-btn.fail{background:linear-gradient(135deg,#ef4444,#b91c1c)}
-.qr-demo-box{width:min(100%,360px);padding:24px 20px 20px;border:1px solid rgba(131,223,255,.24);border-radius:24px;background:linear-gradient(145deg,#0b3154,#061a36);box-shadow:0 20px 70px rgba(0,0,0,.45);text-align:center}
-.qr-demo-title{font-size:20px;font-weight:700;margin-bottom:7px}
-.qr-demo-sub{font-size:13px;color:rgba(255,255,255,.65);line-height:1.45;margin-bottom:17px}
-.qr-demo-code{width:190px;height:190px;margin:0 auto 16px;padding:10px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center}
-.qr-demo-code canvas,.qr-demo-code img{max-width:100%;max-height:100%}
-.qr-demo-amount{font-size:25px;font-weight:750;color:#83dfff;margin-bottom:17px}
-.qr-demo-actions{display:grid;gap:9px}
-.qr-demo-btn{min-height:49px;border:0;border-radius:13px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-size:15px;font-weight:700}
-.qr-demo-cancel{min-height:42px;border:1px solid rgba(255,255,255,.18);border-radius:13px;background:transparent;color:rgba(255,255,255,.75);font-size:14px}
 .proc-result-mark{width:116px;height:64px;margin-top:16px;overflow:visible}
-.proc-result-mark path{fill:none;stroke:var(--result-color,#22c55e);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:180;stroke-dashoffset:180;animation:drawResult 1.35s cubic-bezier(.2,.75,.2,1) .12s forwards}
-.proc-result-mark .curve{opacity:0;animation:curveIn .35s ease 1.2s forwards}
-.proc-result-mark .flat{opacity:1;animation:flatOut .2s ease 1.15s forwards}
+.proc-result-mark path{fill:none;stroke:var(--result-color,#22c55e);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:180;stroke-dashoffset:0}
 .proc-result-mark.fail{--result-color:#ff4d5e}
-@keyframes drawResult{to{stroke-dashoffset:0}}
-@keyframes curveIn{to{opacity:1}}
-@keyframes flatOut{to{opacity:0}}
-.proc-result-mark .curve path{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
 .proc-status{font-size:16px;font-weight:700;margin-top:12px;color:var(--result-color,#22c55e)}
 /* ══════════════ DONE SCREEN ══════════════ */
 #scrDone{align-items:center;justify-content:flex-end}
@@ -227,7 +213,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#061A36;font-family:
       </div>
     </div>
     <div class="qrcard" onclick="event.stopPropagation();selectPaymentMethod('QR')">
-      <div class="qrwrap"><div class="qrph" id="qrPh">QR</div><canvas id="qrCv" style="display:none"></canvas></div>
+      <div class="qr-symbol" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M7 7h18v18H7zM39 7h18v18H39zM7 39h18v18H7z"/><path d="M13 13h6v6h-6zM45 13h6v6h-6zM13 45h6v6h-6zM39 39h7v7h-7zM51 39h6v6h-6zM39 51h6v6h-6zM51 51h6v6h-6z"/></svg></div>
       <div class="qrlbl">оплата по<br>QR-коду</div>
     </div>
   </div>
@@ -254,8 +240,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#061A36;font-family:
     <div class="proc-lbl">оплата</div>
     <div class="proc-num" id="procNum">0,00 ₽</div>
     <svg class="proc-result-mark" id="procResultMark" viewBox="0 0 120 64" aria-hidden="true">
-      <path class="flat" d="M12 32H108" />
-      <g class="curve"><path id="procResultCurve" d="M12 25 Q60 63 108 25" /></g>
+      <path id="procMorphPath" d="M12 32H108" />
     </svg>
     <div class="proc-status" id="procStatus">Оплачено</div>
   </div>
@@ -266,25 +251,11 @@ html,body{width:100%;height:100%;overflow:hidden;background:#061A36;font-family:
   <!-- reuses amount screen bg, just shows briefly then returns -->
 </div>
 
-<!-- DEMO QR CONFIRMATION -->
-<div id="qrDemo" role="dialog" aria-modal="true" aria-labelledby="qrDemoTitle">
-  <div class="qr-demo-box">
-    <div class="qr-demo-title" id="qrDemoTitle">Демо QR-оплата</div>
-    <div class="qr-demo-sub">Отсканируйте код камерой телефона. Это демонстрационный код — деньги не списываются.</div>
-    <div class="qr-demo-code" id="qrDemoCode"></div>
-    <div class="qr-demo-amount" id="qrDemoAmount">0,00 ₽</div>
-    <div class="qr-demo-actions">
-      <button class="qr-demo-btn" onclick="confirmDemoQR()">Я отсканировал QR</button>
-      <button class="qr-demo-cancel" onclick="closeDemoQR()">Назад к способам оплаты</button>
-    </div>
-  </div>
-</div>
-
 <!-- RESULT CHOICE -->
 <div id="resultChoice" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
   <div class="result-box">
     <div class="result-title" id="resultTitle">Оплата прошла успешно?</div>
-    <div class="result-sub">Выберите результат для отображения</div>
+    <div class="result-sub">Выберите результат операции · без списания средств</div>
     <div class="result-amount" id="resultAmount">0,00 ₽</div>
     <div class="result-actions">
       <button class="result-btn ok" onclick="choosePaymentResult(true)">Успешно</button>
@@ -342,6 +313,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#061A36;font-family:
         <label class="upbtn-lbl">+ Файл<input type="file" accept="audio/*" onchange="upAsset('sndOk',this)" style="display:none"></label>
         <button class="del-btn" onclick="delAsset('sndOk')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></button>
       </div>
+    </div>
+
+    <div class="sett-sect">
+      <div class="sett-sect-t">Чеки и операции</div>
+      <div id="receiptList" style="display:grid;gap:8px"></div>
+      <button onclick="clearReceipts()" style="margin-top:10px;width:100%;padding:11px;border-radius:9px;border:1px solid #334;color:#b9d7e8;background:#102b43;font-size:13px">Очистить историю</button>
     </div>
 
     <div class="sett-sect" style="border:none">
@@ -463,6 +440,7 @@ async function boot(){
   applyBg();
   applyCat();
   applyProc();
+  renderReceipts();
 }
 
 /* ═══════════════════════════════════
@@ -493,15 +471,11 @@ function npOk(){
   curAmt=v;
   const disp=fmtR(v);
   document.getElementById('resultAmount').textContent=disp;
-  // Demo flow: amount -> chosen outcome -> payment method -> result animation.
+  // Payment flow: amount -> chosen outcome -> payment method -> result animation.
   document.getElementById('resultChoice').classList.add('open');
 }
 function selectPaymentMethod(method){
   window._selectedPaymentMethod=method;
-  if(method==='QR'){
-    openDemoQR();
-    return;
-  }
   document.getElementById('procNum').textContent=fmtR(curAmt);
   startProc(!!window._demoPaymentSuccess);
 }
@@ -511,33 +485,9 @@ function choosePaymentResult(success){
   document.getElementById('payAmt').textContent=fmtR(curAmt);
   showScreen('scrPay');
 }
-function openDemoQR(){
-  document.getElementById('qrDemoAmount').textContent=fmtR(curAmt);
-  const host=document.getElementById('qrDemoCode');
-  host.innerHTML='';
-  const payload='DEMO-PAYMENT|AMOUNT='+curAmt.toFixed(2)+'|NO-CHARGE';
-  if(typeof QRCode!=='undefined'){
-    new QRCode(host,{text:payload,width:170,height:170,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
-  }else{
-    host.textContent='ДЕМО QR';
-    host.style.color='#111';
-  }
-  document.getElementById('qrDemo').classList.add('open');
-}
-function closeDemoQR(){document.getElementById('qrDemo').classList.remove('open');}
-function confirmDemoQR(){
-  closeDemoQR();
-  document.getElementById('procNum').textContent=fmtR(curAmt);
-  startProc(!!window._demoPaymentSuccess);
-}
-
-function updAmt(){
-  document.getElementById('amtDisplay').textContent=amtStr;
-}
 function goAmount(){
   closeCamera();
   document.getElementById('resultChoice').classList.remove('open');
-  closeDemoQR();
   showScreen('scrAmount');
 }
 function shake(){
@@ -591,8 +541,8 @@ function loadFaceApi(cb){
   s.src='https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js';
   s.onload=()=>{
     setHint('Загрузка модели...');
-    faceapi.nets.tinyFaceDetector.loadFromUri('https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/weights')
-      .then(()=>{_faceApi=true;setHint('Посмотрите в камеру<br><b>Обнаружение лица...</b>');cb();})
+    Promise.all([faceapi.nets.tinyFaceDetector.loadFromUri('https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/weights'),faceapi.nets.faceExpressionNet.loadFromUri('https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/weights')])
+      .then(()=>{_faceApi=true;setHint('Улыбнитесь в камеру<br><b>Ожидание улыбки...</b>');cb();})
       .catch(()=>{setHint('Улыбнитесь! <svg class="hero-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23"/><path d="M21 37c2.8 5 6.5 7.5 11 7.5S40.2 42 43 37"/><path d="M23 25h.1M41 25h.1"/></svg><br><b>Смотрите в камеру</b>');cb();});
   };
   s.onerror=()=>{setHint('Улыбнитесь! <svg class="hero-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23"/><path d="M21 37c2.8 5 6.5 7.5 11 7.5S40.2 42 43 37"/><path d="M23 25h.1M41 25h.1"/></svg><br><b>Смотрите в камеру</b>');cb();};
@@ -605,7 +555,7 @@ function startFaceDetect(vid){
   if(_faceApi&&typeof faceapi!=='undefined'){
     _faceLoop=setInterval(async()=>{
       try{
-        const det=await faceapi.detectSingleFace(vid,new faceapi.TinyFaceDetectorOptions({inputSize:160,scoreThreshold:0.4}));
+        const det=await faceapi.detectSingleFace(vid,new faceapi.TinyFaceDetectorOptions({inputSize:160,scoreThreshold:0.4})).withFaceExpressions();
         const box=document.getElementById('camBox');
         if(det){
           const vw=vid.offsetWidth,vh=vid.offsetHeight;
@@ -614,9 +564,9 @@ function startFaceDetect(vid){
           const left=vw-(b.x+b.width)*sx;
           box.style.cssText=`left:${left}px;top:${b.y*sy}px;width:${b.width*sx}px;height:${b.height*sy}px;`;
           box.className='cam-box on';
-          _faceConfirm++;
-          const dots='.'.repeat(_faceConfirm%4);
-          setHint(`Лицо обнаружено! <svg class="hero-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23"/><path d="M21 37c2.8 5 6.5 7.5 11 7.5S40.2 42 43 37"/><path d="M23 25h.1M41 25h.1"/></svg><br><b>Подтверждение${dots}</b>`);
+          const smiling=det.expressions && det.expressions.happy>=0.72;
+          if(smiling){_faceConfirm++;setHint('Улыбка обнаружена<br><b>Подтверждение...</b>');}
+          else{_faceConfirm=0;setHint('Лицо обнаружено<br><b>Улыбнитесь</b>');}
           if(_faceConfirm>=4){clearInterval(_faceLoop);onFaceOk();}
         }else{
           box.className='cam-box';box.style.cssText='';
@@ -626,19 +576,7 @@ function startFaceDetect(vid){
       }catch(e){}
     },200);
   }else{
-    // fallback simulate
-    let p=0;
-    _faceLoop=setInterval(()=>{
-      p++;
-      if(p===12){
-        const vw=vid.offsetWidth,vh=vid.offsetHeight;
-        const box=document.getElementById('camBox');
-        box.style.cssText=`left:${vw*.25}px;top:${vh*.1}px;width:${vw*.5}px;height:${vh*.6}px;`;
-        box.className='cam-box on';
-        setHint('Лицо обнаружено! <svg class="hero-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23"/><path d="M21 37c2.8 5 6.5 7.5 11 7.5S40.2 42 43 37"/><path d="M23 25h.1M41 25h.1"/></svg><br><b>Подтверждение...</b>');
-      }
-      if(p>=17){clearInterval(_faceLoop);onFaceOk();}
-    },200);
+    setHint('<b style="color:#f6b84a">Модуль распознавания улыбки недоступен.</b><br>Проверьте подключение к интернету и повторите попытку.');
   }
 }
 function stopFaceDetect(){if(_faceLoop){clearInterval(_faceLoop);_faceLoop=null;}}
@@ -657,19 +595,9 @@ function startProc(success=true){
   const status=document.getElementById('procStatus');
   amt.classList.remove('show');
   mark.classList.toggle('fail',!window._paymentSuccess);
-  status.textContent=window._paymentSuccess?'Оплачено':'Не оплачено';
+  status.textContent=window._paymentSuccess?'Успешно':'Отклонено';
   status.style.color=window._paymentSuccess?'#22c55e':'#ff4d5e';
-  const curve=document.getElementById('procResultCurve');
-  curve.setAttribute('d',window._paymentSuccess?'M12 25 Q60 63 108 25':'M12 48 Q60 10 108 48');
-  // Restart the line-to-expression animation on every payment attempt.
-  mark.querySelector('.flat').style.animation='none';
-  mark.querySelector('.curve').style.animation='none';
-  mark.querySelector('path.flat').style.strokeDashoffset='180';
-  void mark.getBoundingClientRect();
-  mark.querySelector('.flat').style.animation='flatOut .2s ease 1.15s forwards';
-  mark.querySelector('.curve').style.animation='curveIn .35s ease 1.2s forwards';
-  mark.querySelector('path.flat').style.animation='drawResult 1.35s cubic-bezier(.2,.75,.2,1) .12s forwards, flatOut .2s ease 1.15s forwards';
-  mark.querySelector('.curve path').style.animation='drawResult 1.35s cubic-bezier(.2,.75,.2,1) .12s forwards';
+  animateResultMark(window._paymentSuccess);
   if(urls.proc){
     vid.style.display='block';ph.style.display='none';
     vid.currentTime=0;vid.play().catch(()=>{});
@@ -681,6 +609,24 @@ function startProc(success=true){
     fallbackProc(amt);
   }
 }
+function animateResultMark(success){
+  const path=document.getElementById('procMorphPath');
+  const start=performance.now(),duration=1050;
+  path.setAttribute('d','M12 32H108');
+  path.style.strokeDashoffset='0';
+  function frame(now){
+    const t=Math.min(1,(now-start)/duration);
+    const eased=1-Math.pow(1-t,3);
+    const endY=success?25:39;
+    const controlY=success?62:2;
+    const y=32+(endY-32)*eased;
+    const cy=32+(controlY-32)*eased;
+    path.setAttribute('d',`M12 ${y.toFixed(2)} Q60 ${cy.toFixed(2)} 108 ${y.toFixed(2)}`);
+    if(t<1)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
 function showPaymentResult(amt,ph){
   ph.style.display='none';
   amt.classList.add('show');
@@ -693,8 +639,8 @@ function fallbackProc(amt){
 }
 
 function finishProc(){
-  // Print only after a successful demo result. A native Android bridge must be added by the APK.
-  if(window._paymentSuccess) requestReceiptPrint();
+  saveReceiptRecord();
+  // Local history only; no bank receipt or printer confirmation is generated.
   // Show done (same as amount bg), then return to amount
   showScreen('scrDone');
   // Reset amount
@@ -702,6 +648,26 @@ function finishProc(){
   setTimeout(()=>showScreen('scrAmount'),3000);
 }
 
+
+function getReceipts(){try{return JSON.parse(lsG('term_receipts','[]'))||[];}catch(e){return [];}}
+function saveReceiptRecord(){
+  const items=getReceipts();
+  items.unshift({id:Date.now(),amount:fmtR(curAmt),method:window._selectedPaymentMethod||'Оплата',status:window._paymentSuccess?'Успешно · локально':'Отклонено · локально',date:new Date().toLocaleString()});
+  lsS('term_receipts',JSON.stringify(items.slice(0,100)));
+  renderReceipts();
+}
+function renderReceipts(){
+  const host=document.getElementById('receiptList');if(!host)return;
+  const items=getReceipts();
+  if(!items.length){host.innerHTML='<div style="color:#7892a5;font-size:13px;padding:8px 0">Операций пока нет</div>';return;}
+  host.innerHTML=items.map(x=>`<div style="padding:10px 11px;border-radius:10px;background:#102b43;border:1px solid #24435b;display:flex;justify-content:space-between;gap:8px;align-items:center"><div style="min-width:0"><div style="font-size:14px;font-weight:700;color:#e8f7ff">${escapeReceipt(x.amount)}</div><div style="font-size:11px;color:#8eabba;margin-top:3px">${escapeReceipt(x.date)} · ${escapeReceipt(x.method)}</div></div><div style="font-size:11px;font-weight:700;color:${String(x.status).startsWith('Успешно')?'#31d69a':'#ff7885'};text-align:right">${escapeReceipt(x.status)}<br><button onclick="viewReceipt(${Number(x.id)})" style="margin-top:5px;border:0;background:transparent;color:#83dfff;font-size:11px">Чек</button></div></div>`).join('');
+}
+function escapeReceipt(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function viewReceipt(id){
+  const r=getReceipts().find(x=>Number(x.id)===Number(id));if(!r)return;
+  alert('ЗАПИСЬ ОПЕРАЦИИ\n\nСумма: '+r.amount+'\nСпособ: '+r.method+'\nСтатус: '+r.status+'\nДата: '+r.date+'\n\nЛокальная запись. Не является банковским чеком или подтверждением списания.');
+}
+function clearReceipts(){if(confirm('Очистить историю операций?')){lsS('term_receipts','[]');renderReceipts();}}
 
 function requestReceiptPrint(){
   const receipt={amount:fmtR(curAmt),method:window._selectedPaymentMethod||'Оплата',status:'Оплачено',date:new Date().toLocaleString()};
@@ -722,28 +688,6 @@ function requestReceiptPrint(){
 function playSound(k){
   if(!urls[k])return;
   try{const a=new Audio(urls[k]);a.volume=1;a.play().catch(()=>{});}catch(e){}
-}
-
-/* ═══════════════════════════════════
-   QR CODE
-═══════════════════════════════════ */
-function genQR(text){
-  const ph=document.getElementById('qrPh'),cv=document.getElementById('qrCv');
-  ph.style.display='flex';ph.textContent='QR';cv.style.display='none';
-  if(typeof QRCode==='undefined'){ph.textContent=text;return;}
-  try{
-    const tmp=document.createElement('div');
-    tmp.style.cssText='position:absolute;visibility:hidden;left:-9999px';
-    document.body.appendChild(tmp);
-    new QRCode(tmp,{text,width:114,height:114,colorDark:'#111',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M});
-    setTimeout(()=>{
-      const g=tmp.querySelector('canvas')||tmp.querySelector('img');
-      document.body.removeChild(tmp);
-      if(!g){ph.textContent=text;return;}
-      if(g.tagName==='IMG'){ph.innerHTML='';const ni=document.createElement('img');ni.src=g.src;ni.style='width:100%;border-radius:3px';ph.appendChild(ni);}
-      else{cv.width=g.width;cv.height=g.height;cv.getContext('2d').drawImage(g,0,0);cv.style='width:100%;border-radius:3px';cv.style.display='block';ph.style.display='none';}
-    },80);
-  }catch(e){ph.textContent=text;}
 }
 
 /* ═══════════════════════════════════
@@ -830,6 +774,7 @@ function checkPinGate(){
   if(_pinBuf===PIN){
     document.getElementById('pinGate').style.display='none';
     document.getElementById('settPanel').classList.add('open');
+    renderReceipts();
   }else{
     document.getElementById('pinGErr').textContent='Неверный PIN';
     document.getElementById('pinDots').style.animation='none';
@@ -859,7 +804,7 @@ function fmtR(n){return n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximu
 /* BOOT */
 boot();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <div id="creatorMark">@nifyrbx</div>
 </body>
 </html>
